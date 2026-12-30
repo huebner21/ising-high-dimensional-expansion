@@ -1,0 +1,14 @@
+Theta weights for all simple theta graphs with paths of length 1 through 5 agree.
+n, even, odd
+3 4 -2
+4 27 -10
+5 248 -212/3
+6 2830 -644
+7 38232 -7170
+8 593859 -282542/3
+9 10401712 -1424660
+10 202601898 -24381516
+11 4342263000 -465687700
+12 101551822350 -9819982884
+Required minus actual order-11 contribution 44136041/5
+Conditional order-11 reciprocal and direct coefficients 361602746969/22275 -8004275

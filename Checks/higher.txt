@@ -1,0 +1,7 @@
+Tables I and IV-X satisfy the inverse field degree and saturation identities.
+d = 1   independently inferred v^1 through v^15: 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+d = 2   independently inferred v^1 through v^15: 4 12 36 100 276 740 1972 5172 13492 34876 89764 229628 585508 1486308 3763460
+d = 3   independently inferred v^1 through v^15: 6 30 150 726 3510 16710 79494 375174 1769686 8306862 38975286 182265822 852063558 3973784886 18527532310
+d = 4   independently inferred v^1 through v^15: 8 56 392 2696 18536 126536 863720 5873768 39942184 271009112 1838725896 12457092504 84392312392 571140732808 3865210690888
+126 individual coefficients determined by inverse field identities.
+All Table I entries needed through order 11 are uniquely consistent.

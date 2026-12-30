@@ -1,0 +1,6 @@
+Known part of equation residual through order 11: 0 0 0 0 0 0 0 0 0 0 0 -19427012541/5
+Necessary sum of the two missing entries: 19427012541/5
+Reduced denominator: 5
+Corrected reciprocal and direct coefficients 361602746969/22275 -8004275
+Corrected q*tanh K, order 11: -44136041/5
+q*tanh K implied by the printed (12): 1 1 2 7 34 604/3 4079/3 9995 228505/3 8325698/15 9123317/3 0 0
