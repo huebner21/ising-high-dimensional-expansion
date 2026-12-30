@@ -1,0 +1,815 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs,tikz}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{006660}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\PaperTitle}{Strict log-convexity and the high-dimensional expansion of the Ising critical coupling}
+\newcommand{\ShortTitle}{The Ising critical coupling across dimensions}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={K. Hübner},
+  pdfsubject={Asymptotics in inverse dimension},pdfkeywords={Ising model, critical coupling, inverse susceptibility, Borel transform, chord diagrams}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\ShortTitle}
+\fancyhead[R]{\small\color{sea}K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\invchi}{\chi_d(x/q)^{-1}}
+\newcommand{\spins}[1]{\langle #1\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\LARGE\color{ink}\bfseries \PaperTitle\par}
+\vspace{10pt}
+\noindent{\large\bfseries K. H\"ubner}\quad
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+\quad\textbar\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
+\vspace{10pt}
+\begin{abstract}
+For the nearest-neighbour Ising ferromagnet at zero field, let \(K_d\) be the critical coupling per bond on the hypercubic lattice in spatial dimension \(d\). We prove the strict log-convexity inequality \(K_d K_{d+2}>K_{d+1}^2\) for every \(d\ge2\). Thus each added dimension produces a smaller percentage drop in the critical coupling. The drop more than offsets the increase in the number of neighbours \(q=2d\), so the total critical coupling \(qK_d\) also decreases strictly. We also justify the classical expansion of \(qK_d\) in \(1/q\) to all orders. After \(p\) terms the error is at most \(C^p p!\,q^{-p}\), uniformly in \(p\) and \(d\ge3\). By normalizing the magnetic response before conditioning individual spins, we obtain the same bound for the inverse susceptibility up to the transition without assuming critical exponents. The bound yields exponentially accurate truncations and strict positivity of signed differences and their Hankel minors through orders proportional to \(d\). A separate proof shows that the three-term approximation \(T_d=1/q+1/q^2+7/(3q^3)\) underestimates \(K_d\) by less than one percent for every \(d\ge7\). Using connected chord diagrams, we prove that the formal inverse-susceptibility expansion diverges at almost every fixed total coupling. The same calculation reveals a discrepancy between two series in the preprint of Butera and Pernici.
+\end{abstract}
+
+\section{The critical coupling across dimensions}
+
+On the hypercubic lattice \(\Z^d\), each spin has \(q=2d\) neighbours. Place a spin \(\sigma_i\in\{-1,1\}\) at each site. At zero field the Gibbs weight in a finite box \(\Lambda\) with free boundary is proportional to
+\[
+  \exp\left(K\sum_{\substack{\{i,j\}\subset\Lambda\\ |i-j|_1=1}}\sigma_i\sigma_j\right).
+\]
+Each undirected bond occurs once, with the same dimensionless coupling \(K\ge0\). For \(d\ge2\), let \(K_d\) be the infimum of the couplings at which the infinite-volume plus state has positive magnetization.
+
+\paragraph{How much does one more dimension change the transition?}
+Adding neighbours lowers \(K_d\). We prove two stronger comparisons that hold from dimension two onwards.
+\[
+ \boxed{\displaystyle K_dK_{d+2}>K_{d+1}^{\,2}}\qquad
+ (d+1)K_{d+1}<dK_d\qquad (d\ge2).
+\]
+The first inequality compares three successive dimensions. For instance, the percentage drop in \(K_d\) from the square to the cubic lattice exceeds the percentage drop from three to four dimensions. The second inequality says that the total coupling needed for ordering also falls at each step.
+
+\paragraph{How accurate is the classical expansion?}
+Mean-field theory predicts a transition at total coupling \(x=qK=1\). The classical expansion~\cite{FG,GF} for the actual threshold begins
+\[
+ x_d=qK_d=1+\frac1q+\frac7{3q^2}+\frac8{q^3}+\frac{186}{5q^4}+O(q^{-5}).
+\]
+We prove a bound on the error incurred by stopping this expansion at any order. For the three-term approximation \(T_d=1/q+1/q^2+7/(3q^3)\), we also give explicit error bounds in individual dimensions.
+
+\newpage
+Below \(K_d\) the Gibbs state is unique. Write \(G(z)=\spins{\sigma_0\sigma_z}\) for its two-point function and \(\chi_d(K)=\sum_{z\in\Z^d}G(z)\) for its susceptibility, including \(G(0)=1\).
+
+\begin{theorem}[Uniform error at every order]\label{thm:main}
+Put \(t=1/q\) and define \(\chi_d^{-1}\) at \(K_d\) by its left limit zero. There are polynomials \(P_j\in\mathbb Q[x]\) for \(j\ge1\), rational numbers \(a_j\) with \(a_0=1\), and an absolute constant \(C\) such that, for every \(d\ge3\) and \(p\ge1\),
+\begin{align}
+ \sup_{0\le x\le x_d}
+ \left|\invchi-1+x-\sum_{j=1}^{p-1}P_j(x)q^{-j}\right|
+ &\le C^p p!\, q^{-p},\label{eq:inv}\\
+ \left|x_d-\sum_{j=0}^{p-1}a_jq^{-j}\right|
+ &\le C^p p!\, q^{-p}.\label{eq:root}
+\end{align}
+The \(P_j\) are the coefficients of \(t^j\) in the formal high-temperature expansion of \(\chi_d(tx)^{-1}\) after replacing \(q\) by \(1/t\). Their powers of \(x\) lie between \(j+1\) and \(2j\). The series \(A(t)=\sum_{j\ge0}a_jt^j\) is the unique formal solution with \(A(0)=1\) of
+\begin{equation}\label{eq:formal}
+  1-A(t)+\sum_{j\ge1}t^jP_j(A(t))=0 .
+\end{equation}
+\end{theorem}
+
+Choosing \(p=\lfloor\epsilon q\rfloor\) for sufficiently small \(\epsilon>0\) gives exponentially small error as \(d\) grows. The proof gives no useful numerical value of \(C\). We obtain explicit results for individual dimensions by a separate argument.
+
+\begin{theorem}[Strict log-convexity and an explicit approximation]\label{thm:compare}
+For every integer \(d\ge2\),
+\[
+ K_d K_{d+2}>K_{d+1}^{\,2},\qquad (d+1)K_{d+1}<dK_d .
+\]
+The three-term approximation \(T_d=1/q+1/q^2+7/(3q^3)\) satisfies \(T_d<K_d\) for \(d\ge3\). For every \(d\ge7\) its relative error is less than one percent.
+\end{theorem}
+
+In particular, \(K_d\) lies strictly below the geometric and arithmetic means of its neighbours.
+\[
+ K_d<\sqrt{K_{d-1}K_{d+1}}<\frac{K_{d-1}+K_{d+1}}2\qquad(d\ge3).
+\]
+Table~\ref{tab:finite} and Figure~\ref{fig:dimension} compare \(T_d\) with published estimates of \(K_d\) and the bounds used in the proof.
+
+\subsection{Earlier results and the present contribution}
+
+Fisher and Gaunt~\cite{FG} and Gerber and Fisher~\cite{GF} computed early coefficients. Gerber and Fisher proved an expansion to all orders in the spherical limit. For the nearest-neighbour Ising model, Bricmont and Fontaine~\cite[Theorem~1]{BF} proved \(x_d=1+1/q+o(q^{-1})\). Butera and Pernici~\cite[Secs.~II--IV]{BP} extended the formal series. Theorem~\ref{thm:main} justifies the formal procedure to all orders. Section~\ref{sec:check} examines one coefficient in the published tables.
+
+Hara and Slade~\cite{HS} proved an analogous expansion for the critical point of self-avoiding walks, for which Graham~\cite{Graham} obtained a factorial error bound. Van der Hofstad and Slade~\cite{vdHS} proved an expansion to all orders for bond percolation.
+
+For Ising spins, the monotonicity theorem of Aizenman and Grimmett~\cite[Theorem~2]{AG} implies \(K_{d+1}<K_d\) when we strengthen positive bonds along a new axis. Introducing the weak bonds first cannot increase the threshold by Griffiths monotonicity~\cite{KS}. Theorem~\ref{thm:compare} controls how the ratio changes as well. We found no previous proof of strict log-convexity in dimension or of the uniform bound in Theorem~\ref{thm:main} for this model.
+
+\subsection{Two independent arguments}
+
+The Ising lace expansion~\cite{Sakai,Sakai2} studies correlations in high dimensions. Here we start from the conditional law of a single spin. Dividing the response to a uniform field by \(\chi_d\) keeps the error under control as \(\chi_d\) diverges. Sections~\ref{sec:bounds}--\ref{sec:extract} prove Theorem~\ref{thm:main}, and Section~\ref{sec:borel} derives inequalities for differences and determinants.
+
+Section~\ref{sec:all} proves Theorem~\ref{thm:compare} using walk counts and the infrared bound. Readers interested in the comparisons can go directly there after Section~\ref{sec:bounds}. Sections~\ref{sec:graphs}--\ref{sec:check} give the graph formulas and coefficient check.
+
+\section{Correlation bounds for the expansion}\label{sec:bounds}
+
+We write \(C\) for numerical constants which may increase from line to line. Until Section~\ref{sec:extract} we work with \(q\ge C_0p\), where \(C_0\) is a sufficiently large absolute constant, and \(0\le x<x_d\). Write \(\chi=\chi_d(K)\) and let \(A_{\rm lat}\) be the adjacency operator.
+
+\subsection{Estimates below the critical point}
+
+For \(K<K_d\) the plus and minus states agree. In a monotone coupling their spins have the same mean at every site and therefore agree almost surely. Finite boxes with free or periodic boundary conditions therefore have the same local limit. Sharpness~\cite[Theorem~2.1]{DCT} gives \(\chi<\infty\).
+
+We will need \(\chi\to\infty\) as \(K\uparrow K_d\) without any assumption about the state at \(K_d\). For a finite set \(D\) containing 0, the finite-set criterion of~\cite[proof of Proposition~2.2]{DCT} at \(K_d\) gives
+\[
+ 1\le \tanh K_d
+ \sum_{\substack{u\in D,\ v\notin D\\u\sim v}}
+ \spins{\sigma_0\sigma_u}^{\rm free}_{D,K_d}.
+\]
+A strict reverse inequality would persist above \(K_d\). With our convention of counting each bond once, the finite-set criterion assigns the factor \(\tanh K_d\) to each bond leaving \(D\). Take \(D\) to be the ball of radius \(n\) in lattice distance. Each boundary vertex has at most \(q\) outgoing edges. By Griffiths monotonicity~\cite{KS} the sum of the bulk free correlations on each sphere at \(K_d\) is at least \(1/(q\tanh K_d)\). The free susceptibility there is infinite. It is the supremum of the continuous, nondecreasing free-box susceptibilities, so its limit from below is infinite as well.
+
+Let \(U=d^{-1}\sum_{a=1}^d\cos\theta_a\) with \(\theta\) uniform on the frequency torus. For \(K>0\) the infrared bound~\cite[Theorem 2.3]{FSS} yields
+\begin{equation}\label{eq:ir}
+ 0\le\widehat G(\theta)\le [x(1-U)]^{-1}\quad(\theta\ne0).
+\end{equation}
+Indeed the unnormalized positive lattice Laplacian is \(qI-A_{\rm lat}\), with multiplier \(q(1-U)\). Apply the periodic quadratic-form inequality with coupling \(K\) to a finitely supported test function \(f\) and pass to the local limit along even tori. In Fourier variables this gives
+\[
+ \E[|\widehat f|^2 q(1-U)\widehat G]\le K^{-1}\E|\widehat f|^2 .
+\]
+The real inequality extends to complex \(f\) by using its real and imaginary parts. Density and continuity of \(\widehat G\) give the upper bound in \eqref{eq:ir}, and positive definiteness gives the lower bound. This argument only takes limits of local correlations.
+
+The one-site Simon--Lieb inequality~\cite[Lemma 2.7]{DCT} gives
+\begin{equation}\label{eq:SL}
+ G\le\delta_0+K A_{\rm lat}G .
+\end{equation}
+Thus \(\chi\le(1-x)^{-1}\) for \(x<1\) below the transition and \(x_d\ge1\). On the other hand, integrating \eqref{eq:ir} gives \(x_d\le\E(1-U)^{-1}=1+O(q^{-1})\). To see the last estimate, Jensen's inequality applied to the means of all five-coordinate subsets bounds \(\E(1-U)^{-2}\) uniformly in \(d\ge5\), since the singularity in five dimensions has order four. Bricmont, Kesten, Lebowitz and Schonmann~\cite[Sec.~2]{BKLS} use a related five-coordinate estimate. We also have
+\[
+  \E e^{sU}\le e^{s^2/(2d)},\qquad \E U^{2a}\le (Ca/q)^a\quad(a\ge1)
+\]
+by independence, symmetry, \(\cosh u\le e^{u^2/2}\) and integration of the resulting Gaussian tail. Use \(1/(1-U)=1+U+U^2/(1-U)\) and Cauchy--Schwarz. In particular \(x_d\le2\) in the main range. For \(x\le1/2\) use \(\widehat G\le\chi\le2\) in place of \eqref{eq:ir}.
+
+\begin{lemma}\label{lem:distance}
+For \(z\ne0\) set \(\ell=\min(|z|_1,p)\). Then
+\[
+  G(z)\le(C\ell/q)^\ell,\qquad
+  \spins{S_i^2}\le Cq,\qquad S_i=\sum_{v\sim i}\sigma_v .
+\]
+\end{lemma}
+\begin{proof}
+For \(a\ge1\) the function \(A_{\rm lat}^{2a}G\) has nonnegative Fourier transform, so its maximum is at zero. At that point its value is
+\[
+ q^{2a}\E[U^{2a}\widehat G]\le C q^{2a}(\E U^{4a})^{1/2}
+ \le (Caq)^a .
+\]
+Taking \(a=1\) gives the second assertion. Iterating \eqref{eq:SL} for \(2\ell\) steps leaves a final term bounded by \(K^{2\ell}(C\ell q)^\ell\). Each earlier term counts walks of length \(n<2\ell\) to \(z\) with weight \(K^n\). Write \(L=|z|_1\). If such a walk exists, then \(\ell\le L\le n\) and \(n-L\) is even. Choose positions for the \(L\) prescribed unmatched steps, pair the other indices, and choose a signed direction for the first of each opposite pair. This bounds the number by \(n^L(nq)^{(n-L)/2}\). Multiplication by \(K^n\) gives at most \(2^n(n/q)^{(n+L)/2}\). Since \(n<2\ell\le 2p\), \(n/q\le1\) and \((n+L)/2\ge\ell\), summing proves the claim.
+\end{proof}
+
+We next bound an even spin correlation by a sum over pairings of its sites. Each pair contributes its two-point function. In a finite free graph, take currents with the prescribed distinct sources and with no sources, respectively. In their union the component of a fixed source contains another source by parity. Sum over its possible partners, switch the pair of sources to the second current, and drop the connection condition~\cite[Eq.~(2.2) and Lemma~2.5]{DCT}. Iteration proves the bound. Coincident spins can first be paired at unit cost and the remaining nonnegative terms added back. Local limits give the bulk assertion. In particular,
+\begin{equation}\label{eq:moments}
+ \spins{S_i^{2a}}\le (2a-1)!!\,\spins{S_i^2}^a\le (Caq)^a .
+\end{equation}
+
+\section{Conditioning on the neighbours of a spin}\label{sec:response}
+
+The susceptibility diverges as \(K\) approaches \(K_d\) from below. To keep the recursion bounded, we divide the response to a uniform magnetic field by \(\chi\) at the outset. For a finite set \(E\) let \(\sigma_E=\prod_{i\in E}\sigma_i\). Define linear functionals on odd and even spin polynomials by
+\[
+ R_o(\sigma_E)=\chi^{-1}\sum_z\spins{\sigma_E\sigma_z}\quad (|E|\text{ odd}),\qquad
+ R_e(\sigma_E)=\chi^{-1}\spins{\sigma_E}\quad (|E|\text{ even}).
+\]
+In the pairing bound for \(R_o\), summing over \(z\) cancels the normalizing \(\chi\) exactly. This also proves absolute summability for odd local functions by their finite spin expansions. The terminal values are \(R_o(\sigma_i)=1\) and \(R_e(1)=1/\chi\).
+
+Fix \(i\in E\), set \(B=E\setminus\{i\}\) and write \(S=S_i\). Conditioning on all spins except \(\sigma_i\) gives the first identity for odd \(|E|\) and the second for even \(|E|\).
+\begin{align}
+ R_o(\sigma_E)&=R_o(\sigma_B\tanh(KS))
+             + R_e(\sigma_B\sech^2(KS)),\label{eq:odd}\\
+ R_e(\sigma_E)&=R_e(\sigma_B\tanh(KS)). \label{eq:even}
+\end{align}
+In the odd sum the term \(z=i\) contains \(\sigma_i^2=1\). After replacing the first occurrence of \(\sigma_i\) by its conditional mean, that term would contain \(\tanh^2(KS)\) instead. The difference accounts for the second term of \eqref{eq:odd}, which we call the contact term.
+
+\begin{lemma}\label{lem:taylor}
+For \(|E|\le6p+1\), replace \(\tanh\) by its Taylor polynomial through degree \(2p+1\) and \(\sech^2\) by its Taylor polynomial through degree \(2p\) in \eqref{eq:odd}--\eqref{eq:even}. The absolute error of each normalized term is at most \((Cp/q)^p\).
+\end{lemma}
+\begin{proof}
+The assertion is immediate at \(K=0\). For \(K>0\), note that \(|KS|\le2\). Both functions are uniformly bounded on the closed disks of radius one about this real interval. Cauchy's derivative estimate followed by the real Taylor remainder bound controls the remainders by \(C|KS|^{2p+3}\) and \(C|KS|^{2p+2}\), respectively, using parity. For \(R_e\) the result follows from \eqref{eq:moments}, Cauchy--Schwarz for odd absolute moments and \(K\le2/q\).
+
+For \(R_o\), taking the absolute value inside every expectation before summing over \(z\) would lose summability. Write \(H=2p+3\), let \(r\) be the discarded part of \(\tanh\), and set \(f=\sigma_B r(KS)\) and \(D=B\setminus\{v:v\sim i\}\). We seek an odd local function \(W\) whose increase under any upward spin flip is at least the absolute change in \(f\). Equivalently, both \(W+f\) and \(W-f\) must be increasing. We can achieve this with constants \(0<a,b\le C^p\) by taking
+\[
+ W=K^H\left[a(S^{H+2}+S)+b\sum_{v\in D}\sigma_v S^{H+1}\right].
+\]
+For a flip at \(v\in D\) choose \(b\) first, using \(|S|^H\le S^{H+1}\) for integer \(S\). Under an upward neighbour flip \(s\mapsto s+2\), the changes of \(f/K^H\) and of the term with coefficient \(b\) are each bounded in magnitude by \(C^p(1+|s|^H)\). For \(f/K^H\), bound the remainder separately before and after the flip, since \(\sigma_B\) may change sign. For the term with coefficient \(b\), use the mean value theorem and \(|D|\le6p\).
+The increment of \(s^{H+2}+s\) is at least \(c(1+|s|^{H+1})\) for an absolute \(c>0\). For \(s\le-2\) use \(u^k-(u-2)^k\ge2u^{k-1}\) for \(u=-s\), and for \(s\ge0\) expand the positive powers. The remaining integer \(s=-1\) is immediate. This gives the required choice of \(a\).
+
+Association~\cite{FKG} and zero mean of \(\sigma_z\) now imply
+\[
+  \chi^{-1}\sum_z|\spins{f\sigma_z}|\le R_o(W).
+\]
+In the term with \(S^{H+2}\), pairing \(z\) with one factor of \(S\) gives \(q\) after normalization. Each remaining pair costs \(\spins{S^2}\le Cq\). In the mixed term, pairing \(z\) with \(v\) costs one and leaves \((H+1)/2\) pairs. Pairing \(z\) with a factor of \(S\) costs \(q\), and pairing \(v\) with another such factor costs at most \(q\). There are at most \((2p+6)^{p+3}\) pairings per term. Thus
+\[
+ R_o(W)\le C^p p^p K^H q^{(H+3)/2}\le(Cp/q)^p,
+\]
+where polynomial factors in \(p\) are absorbed in \(C^p\). This completes the remainder estimate.
+\end{proof}
+
+\section{How far must the recursion run?}\label{sec:history}
+
+Apply \eqref{eq:odd} to the single spin at the origin, for which \(R_o(\sigma_0)=1\). The contact term contributes \(1/\chi\) at degree zero. The linear part of the \(\tanh\) term contributes \(x\), since every single spin has normalized response one. These two contributions alone give the mean-field prediction \(1/\chi=1-x\). To control the corrections, we track the directions used in successive replacements.
+
+A Taylor monomial of degree \(s\) replaces the chosen site by an ordered list of \(s\) neighbours, with weight \(\gamma_s x^s q^{-s}\) for the corresponding Taylor coefficient \(\gamma_s\). We call this list a word and each step to a neighbour a letter. An ordinary replacement uses the \(\tanh\) term and preserves parity. A contact uses the \(\sech^2\) term and changes the functional from \(R_o\) to \(R_e\). It can occur only once and is the only way to produce an empty word.
+
+The sites whose spins remain in the product form a queue. Remove its oldest site and append the neighbours in its replacement word, called its children, in order. If a child coincides with a site already in the queue, erase the pair immediately using \(\sigma_i^2=1\). Retain the path of descent of each surviving site. A history records all letters drawn, including those subsequently erased. Write
+\[
+ m=\#\{\text{letters}\},\qquad b=\#\{\text{distinct axes used}\},\qquad r=m-b.
+\]
+Thus an axis used in opposite directions still counts as a single axis. Inspect the history after each complete word.
+\begin{enumerate}
+\item Discard the branch if \(r\ge p\) or \(m\ge4p\), even if it is terminal.
+\item Otherwise evaluate a singleton in the odd state or the empty set in the even state. In all other cases continue.
+\end{enumerate}
+Before the last word there are at most \(4p-1\) letters. Since a word has length at most \(2p+1\), a history has at most \(6p\) letters and the queue never contains more than \(6p+1\) sites.
+
+\begin{lemma}\label{lem:charge}
+For any pairing in the even state, or in the odd state after removing the partner of the external spin, let \(l_1,\ldots,l_k\) be the distances between paired sites. Then
+\begin{equation}\label{eq:cost}
+ r+\sum_{i=1}^k l_i\ \ge\ m/4-1/2.
+\end{equation}
+On a discarded branch \(r+\sum_i\min(l_i,p)\ge p\). Every terminal history has \(m\le4r+2\).
+\end{lemma}
+
+\begin{proof}
+In the odd case mark the site paired with the external spin. In the even case mark the site at which the contact occurred, just before that replacement. Let \(h\) be the length of the path from the origin to the marked site in the recorded genealogy. We first show
+\begin{equation}\label{eq:depth}
+ h\le m/2+1.
+\end{equation}
+All letters on the marked path precede any contact. For \(h\ge2\), number the path edges from 1 to \(h\) in order of descent. The words generating edges 1 and \(h\) contribute at least one letter each. For \(2\le j<h\), count the block of words beginning with the word that generated edge \(j\) and ending just before the word that generated edge \(j+1\).
+
+Each block has at least two letters. Indeed, the first word has odd length. If its length is at least three, this already suffices. If its length is one, its parent belonged to a nonterminal odd state with at least three sites. The surviving child joins the queue behind at least two older sites. At least one further nonempty word must therefore be processed before that child. The blocks are disjoint, so \(m\ge2+2(h-2)=2h-2\). For \(h\le1\) the claim is immediate.
+
+Now reduce spatial coordinates modulo two. At an ordinary replacement the location of the parent occurs an odd number of times in the sum of child locations, and so cancels its removal. At the contact it occurs an even number of times. Erasing pairs never changes the sum. Hence the sum of the active locations is the sum of all steps, plus the location of the contact if there was one. After removing the marked partner in the odd case, or directly in the even case, the sum of the remaining locations is precisely the sum of the \(m-h\) steps off the marked path, modulo two.
+
+The parity calculation discards the \(h\) letters on the marked path. Removing these letters cannot increase the number of repeated draws. Of the \(m-h\) steps left, at least \(m-h-2r\) distinct axes occur an odd number of times, since an axis occurring \(j\ge2\) times accounts for at most \(2(j-1)\) steps. Each odd axis contributes at least one to the total pair distance \(D\). Therefore
+\[
+ r+D\ge\max(r,m-h-r)\ge (m-h)/2\ge m/4-1/2.
+\]
+If \(m\ge4p\) integrality gives \(r+D\ge p\), and capping any distance at \(p\) preserves the conclusion. If \(r\ge p\) there is nothing to prove. At a terminal there are no remaining pairs.
+\end{proof}
+
+\paragraph{Example.}
+Suppose an ordinary word at the origin creates the three sites \(e_1,e_2,e_3\) and a later linear replacement moves \(e_1\) to \(e_1+e_4\). If the external spin is paired with \(e_3\), axes 1, 2 and 4 all have to be crossed by the remaining pair. Its distance is three. If the external spin is paired with \(e_1+e_4\), the two letters on its path disappear from the parity count. The remaining distance is two. Inequality~\eqref{eq:depth} limits how many steps that second mechanism can remove.
+
+\subsection{Absolute error after summing histories}
+
+For fixed \(m\ge1,r\), group histories by the order in which axes first appear. Record word lengths, the location of a possible contact, signs, repeat flags and, at each repeat, the index of a preceding occurrence. These data determine all equalities of sites and the queue decisions up to renaming axes. We may record the index of the first occurrence at each repeat to make the encoding unique. The number of patterns is at most \(C^m m^r\). Indeed, there are at most \(2^m\) compositions into positive lengths, at most \(2m+2\) choices to mark or insert a contact, and at most \(4^m\) choices of signs and repeat flags. At \(m=0\) only the empty prefix and the initial constant contact are possible.
+
+For example, the record \(+1,+2,-1\) requires two distinct axes and has one repeat. Once the labels of its first two axes have been chosen, its third step is fixed.
+
+A pattern has \((d)_b=d(d-1)\cdots(d-b+1)\) assignments of axis names. The absolute product of the Taylor coefficients is at most \(C^m\) by Cauchy's bound on the unit circle, treating the constant contact separately. For \(0\le x\le2\) the total absolute weight at given \(m,r\), including the assignment factor \(q^{-m}(d)_b\), is at most
+\begin{equation}\label{eq:prefix}
+ C^m (m/q)^r .
+\end{equation}
+This holds for prefixes as well as complete branches. Summing over \(m\le6p\) and \(r\le m\) costs at most \(C^p\) since \(q\ge C_0p\). Hence the local Taylor errors of Lemma~\ref{lem:taylor} contribute at most \((Cp/q)^p\) in total.
+
+For a pairing at a discarded branch set \(\ell_i=\min(l_i,p)\). Distinct active sites give \(\ell_i\ge1\). By Lemma~\ref{lem:distance} each pair costs at most
+\begin{equation}\label{eq:onepair}
+ (C\ell_i/q)^{\ell_i}\le p^{-1}(2Cp/q)^{\ell_i},
+\end{equation}
+since \(\ell_i^{\ell_i}\le 2^{\ell_i}p^{\ell_i-1}\). There are at most \((6p+1)^k\) pairings of the remaining \(2k\) sites, by successively taking the first unused site and choosing its partner. In the odd state there are also at most \(6p+1\) choices of the marked partner. For each choice, summing over the external site has already cancelled \(\chi\). In the even state use \(\chi^{-1}\le1\).
+
+The \(k\) factors \(p^{-1}\) in \eqref{eq:onepair} absorb the growth in the pairing count up to a factor \(C^p\). Combining \eqref{eq:prefix} with Lemma~\ref{lem:charge} leaves at least \(p\) factors of the form \(C_1p/q\). Choose \(C_0\) large enough for \(C_1p/q\le1\). Summing over \(m,r\) then bounds the entire discarded contribution by \((Cp/q)^p\), with a possibly larger final constant. Thus the factor growing like \(p\) per pair is paid for once. Bounding each pair merely by \((Cp/q)^{\ell_i}\) would lose this cancellation.
+
+\section{Extracting the expansion and its critical root}\label{sec:extract}
+
+Let \(F_p(x,t)\) collect the weights of retained singletons and let \(B_p(x,t)\) collect those of retained empty sets, without their factor \(\chi^{-1}\). The preceding estimates give
+\begin{equation}\label{eq:finite}
+ \left|1-F_p(x,t)-B_p(x,t)\invchi\right|\le (Cp/q)^p,\qquad t=1/q.
+\end{equation}
+Both \(F_p\) and \(B_p\) are rational-coefficient polynomials. Indeed the dimension factor of a pattern is
+\begin{equation}\label{eq:fall}
+ q^{-m}(d)_b=2^{-b}t^r\prod_{\nu=0}^{b-1}(1-2\nu t).
+\end{equation}
+Only the first linear word and the initial constant contact can terminate with \(r=0\). When every letter introduces a new axis, no two sites can coincide. An ordinary replacement then produces at least one child, while a contact can reduce the number of active sites by at most one.
+
+\subsection{Uniform analytic division}
+
+Consider just the finite polynomials on \(|x|\le2,\ |t|\le c/p\). By \eqref{eq:fall} each dimension factor is bounded in absolute value by \(|t|^r e^{m^2|t|}\le C^m|t|^r\). For terminal histories with \(r\ge1\), \(m\le4r+2\) by Lemma~\ref{lem:charge}. Therefore the pattern bound yields
+\[
+ |F_p-x|+|B_p-1|\le \sum_{r=1}^{p-1}(Cp|t|)^r\le 1/16
+\]
+for a sufficiently small absolute \(c>0\). In particular \(Y_p=(1-F_p)/B_p\) is uniformly bounded and analytic there. Cauchy's estimate makes the tail from order \(p\) in \(t\) at most \((Cp|t|)^p\) on the disk of half the radius. At the physical values \(t=1/q\), \eqref{eq:finite} bounds \(|Y_p-\invchi|\) by \((Cp/q)^p\) as well, increasing \(C_0\) if needed.
+
+The coefficients of \(Y_p\) through degree \(p-1\) agree with those of all later approximants. Indeed they must agree for each real \(x\in[0,1/2]\) by uniqueness of the asymptotic expansion along the sequence \(q=2d\). As \(B_p(x,0)=1\), these coefficients are polynomials in \(x\), so agreement holds identically. Denote the common constant term by \(1-x\) and the higher coefficients by \(P_j(x)\). This proves the asserted approximation in the main range with error \((Cp/q)^p\). No analytic continuation in the dimension of a Gibbs measure has been used.
+
+\subsection{Identification with the high-temperature coefficients}
+
+First work on a periodic cube. Give each bond its own coupling and let \(\G\) be the spin correlation matrix. Set \(W=\mathbf1^\top\G^{-1}\mathbf1\). At uniform coupling \(W\) divided by the number of sites is the reciprocal of the torus susceptibility. All formal operations are valid at zero coupling, where \(\G=I\).
+
+To find a multivariate monomial set the couplings outside its support to zero. Disjoint components add in \(W\). For two parts meeting at a single vertex \(v\), conditioning on its spin gives \(\G_{ab}=\G_{av}\G_{vb}\) between the parts. Block multiplication now gives
+\[
+ \G^{-1}=(\G_1^{-1})_{\rm ext}+(\G_2^{-1})_{\rm ext}-e_v e_v^\top
+\]
+with zero padding. Thus only connected supports without a cut vertex can contribute, including a single edge. This is the star-graph cancellation~\cite{star,BP}.
+
+At total degree \(k\) these supports lift unchanged to the lattice when the side exceeds \(2k+2\). Count embeddings per site by marking a support vertex and dividing by the number of vertices. The coefficients so obtained are the usual stabilized high-temperature coefficients. Except for a single edge every used edge lies on a cycle. Every coordinate direction occurring then appears on at least two edges. Including powers of a single edge, the coefficient of \(K^k\) for \(k\ge2\) is a polynomial in \(q\) of degree at most \(\lfloor k/2\rfloor\) and with vanishing constant term, by grouping embeddings according to distinct axes.
+
+To identify \(P_j\) without differentiating an error bound, fix \(k,j\) and perform the finite recursion with order \(p'>\max(k,j)\) on tori of side greater than \(12p'+2k+4\). The side length ensures that distinct sites in the recursion remain distinct upon projection to the torus. The conditional identities hold as formal series because the finite susceptibility has constant term one. The local Taylor errors start above degree \(k\). Every discarded history already carries at least \(p'\) powers of \(x\), and every remaining functional is regular at zero. Thus, for each integer dimension, \(Y_{p'}\) agrees with the reciprocal susceptibility modulo \(x^{k+1}\).
+
+Every nonconstant history carries a positive power of \(x\), so \(B_{p'}(0,t)\equiv1\). The coefficients in \(x\) on both sides are therefore polynomials in \(t\), and agreement at the infinitely many values \(t=1/(2d)\) implies a polynomial identity. Since \(B_{p'}(0,0)=1\), extracting the coefficients in \(x,t\) in either order gives the same answer. The degree bound just proved now yields \(j+1\le k\le2j\) for a nonzero \([x^k]P_j\).
+
+\subsection{Location of the root}
+
+On \(|x-1|=1/2\) the estimate for \(F_p-x\) and Rouch\'e's theorem give a unique simple zero of \(1-F_p\) inside the circle. Call it \(Z_p(t)\). It is holomorphic for \(|t|<c/p\), real for real \(t\), and bounded by \(3/2\). Cauchy's derivative estimate in \(x\) on \(|x-1|\le1/2\) gives \(|\partial_x F_p-1|\le1/8\). Since \(x_d=1+O(q^{-1})\), the left limit in \eqref{eq:finite} and the mean value theorem give
+\[
+ |x_d-Z_p(1/q)|\le (Cp/q)^p.
+\]
+Here \(F_p\) counts only histories that end in an odd singleton. All terms with a contact disappear from the root equation because \(\chi^{-1}\) tends to zero. The root has the Taylor coefficients of \eqref{eq:formal} through degree \(p-1\), by the identification of \(Y_p\) and the simple root at \(t=0\). Its Taylor tail is bounded exactly as for \(Y_p\).
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+The inequality \(p^p\le e^p p!\) gives both estimates when \(q\ge C_0p\). Taking \(p=j+1\) in the Cauchy bounds for \(Y_p,Z_p\) gives
+\[
+ \sup_{|x|\le2}|P_j(x)|+|a_j|\le C^{j+1}j!.
+\]
+For the finitely many dimensions with \(x_d>2\), the same estimate holds on the required bounded interval after increasing \(C\), by the degree bound and Cauchy's estimate in \(x\). The \(x_d\) are bounded uniformly for \(d\ge3\), and the physical inverse susceptibility lies in \([0,1]\).
+
+For \(q<C_0p\) the sequence \(C^j j!\,q^{-j}\) is log convex in \(j\). Its sum through degree \(p-1\) is at most \(p\) times the larger endpoint on \(0\le j\le p\). Since \(p!\,q^{-p}\ge(eC_0)^{-p}\), one more increase of the constant in \eqref{eq:inv}--\eqref{eq:root} absorbs both endpoints and the factor \(p\).
+\end{proof}
+
+\section{Consequences of the factorial error bound}\label{sec:borel}
+
+The factorial bound on the coefficients of \(A(t)\) ensures that its Borel transform converges near the origin. We write this transform as
+\[
+ \B(s)=\sum_{j\ge0}a_j s^j/j!.
+\]
+Theorem~\ref{thm:main} gives \(|a_j|\le D B^j j!\) for numerical \(D,B>0\). The portion of \(\B\) inside its disk of convergence already determines \(x_d\) up to an exponentially small error as \(d\) grows.
+
+\begin{corollary}\label{cor:borel}
+For each \(0<\rho<1/(2B)\) there exists \(\eta>0\) such that
+\[
+ x_d=q\int_0^\rho e^{-qs}\B(s)\,\dd s+O(e^{-\eta q})\qquad (d\to\infty).
+\]
+\end{corollary}
+\begin{proof}
+Truncating the series in the integral before degree \(p\) costs at most \(2D B^p p!\,q^{-p}\) by geometric summation. Extending the resulting polynomial integral to infinity costs at most
+\[
+ 2D e^{-q\rho/2}\sum_{j<p}(2B/q)^j j!,
+\]
+by retaining half the exponential for decay. Choose \(p=\lfloor\epsilon q\rfloor\) with \(2B\epsilon<1/2\) and \(C\epsilon<1/2\) in \eqref{eq:root}. The sum is bounded, the two errors are exponentially small, and the extended integral is exactly the partial sum in \eqref{eq:root}.
+\end{proof}
+
+Graham~\cite[Sec.~2]{Graham} explains the distinction between such estimates on integer dimensions and Borel summability. Here \(e^{-q}\le p!\,q^{-p}\) for every \(p\). Thus adding \(e^{-q}\) to \(x_d\) would preserve the type of estimate proved above while changing its value at \(d=3\). A full scalar Borel formula would require continuation, growth control and identification with the physical sequence.
+
+\subsection{Comparing different dimensions}
+
+The local Borel integral also lets us compare critical couplings across dimensions. Define the forward difference \(\Delta K_d=K_{d+1}-K_d\) and its signed iterates \(D_{d,\ell}=(-1)^\ell\Delta^\ell K_d\). For example, \(D_{d,1}>0\) means that \(K_d\) decreases, while \(D_{d,2}>0\) means that each drop is smaller than the preceding one. The next result controls many such differences at once.
+
+\begin{corollary}\label{cor:hankel}
+There is a constant \(C_*\) such that, for integers \(\ell\ge0,\ r\ge1\) and \(d\ge C_*(\ell+r)\), every minor of order at most \(r\) of
+\[
+  \big[D_{d+i+j,\ell}\big]_{i,j\ge0}
+\]
+is strictly positive. In particular the forward differences of \(K_d\) alternate strictly in sign up to an order proportional to \(d\), for all sufficiently large \(d\).
+\end{corollary}
+\begin{proof}
+Choose \(\rho\) small enough that \(\B\) is strictly positive on \([0,\rho]\). Divide the preceding integral formula by \(q\) and set \(u=e^{-2s}\). For some \(a,\lambda\in(0,1)\) this gives
+\[
+ K_d=\int_a^1 u^d f(u)\,\dd u+E_d,\qquad
+ f(u)=\frac{\B(-\tfrac12\log u)}{2u}>0,\qquad |E_d|\le M\lambda^d .
+\]
+Choose an interval \(I=[b,c]\) with \(\max(a,\lambda)<b<c<1\). There is \(L>1\) depending only on \(I\) such that for every polynomial \(P(u)=\sum_{j<h}v_j u^j\) with real coefficients,
+\begin{equation}\label{eq:poly}
+ \left(\sum_{j<h}|v_j|\right)^2\le L^h\int_I P(u)^2\,\dd u .
+\end{equation}
+Indeed, divide \(I\) into \(2h\) equal pieces of length \(\delta\). In alternate pieces choose one point each with \(|P|\le\delta^{-1/2}\|P\|_{L^2(I)}\). Index these points from 0 to \(h-1\). The coefficient norm of the \(j\)th Lagrange basis polynomial is at most \(2^{h-1}/(\delta^{h-1}j!(h-1-j)!)\), by separation of the points. Sum over \(j\) and use \(h^h/h!\le e^h\) to obtain \eqref{eq:poly}.
+
+A contiguous block of size \(h\le r\) beginning in row \(i\) and column \(j\) has entries \(D_{n+s+t,\ell}\), where \(n=d+i+j\) and \(0\le s,t<h\). This block is symmetric. The integral part of its quadratic form at \(v\) is bounded below by
+\[
+ \int_a^1 u^n(1-u)^\ell P(u)^2 f(u)\,\dd u
+ \ \ge\ (\min_I f)b^n(1-c)^\ell L^{-h}\left(\sum_{j<h}|v_j|\right)^2 .
+\]
+The error contributes at most \(M\lambda^n(1+\lambda)^\ell(\sum_{j<h}|v_j|)^2\) in absolute value. Since \(\lambda<b\), the lower bound dominates strictly for \(v\ne0\) when \(d\ge C_*(\ell+r)\), with \(C_*\) sufficiently large. This proves positive definiteness and hence positivity of the contiguous determinants. The criterion of Fallat, Johnson and Sokal~\cite[Lemma~2.4]{FJS} in arbitrarily large finite squares gives the assertion for all minors.
+\end{proof}
+The dependence on the starting dimension is essential to this proof. It yields no sign test of arbitrary order starting from \(K_3\).
+
+
+\section{Explicit comparisons between neighbouring dimensions}\label{sec:all}
+
+For \(\ell=0\) the first two-by-two determinant in Corollary~\ref{cor:hankel} is \(K_dK_{d+2}-K_{d+1}^2\). The corollary proves its positivity only for sufficiently large \(d\). To reach \(d=2\), we bound \(K_d\) from both sides with explicit constants. The lower bound comes from counting walks and the upper bound from the infrared integral. Together they prove Theorem~\ref{thm:compare} independently of Theorem~\ref{thm:main}.
+
+\subsection{A three-term lower bound}
+
+A self-avoiding walk visits each site at most once. Let \(c_n^{\rm w}\) count such walks of length \(n\) starting at the origin. The classical walk bound~\cite{Fisher} is
+\[
+  \chi_d(K)\le \sum_{n\ge0}c_n^{\rm w}(\tanh K)^n .
+\]
+Indeed, in a finite free box, expand each bond factor as
+\(\cosh K(1+\sigma_i\sigma_j\tanh K)\). Every bond set contributing to a two-point numerator with distinct sources contains a simple path joining them. Remove one such path by a fixed rule. What remains is an even bond set. Summing over unrestricted even sets bounds the remaining sum by the partition function with its common factors removed. Dividing by this partition sum, summing over endpoints and taking the infinite-volume limit proves the bound. Since \(\chi_d(K)\) diverges as \(K\uparrow K_d\), we obtain
+\[
+  K_d\ge\arctanh(1/M)
+  \quad\text{if}\quad \limsup_{n\to\infty}(c_n^{\rm w})^{1/n}\le M,\qquad M>1 .
+\]
+
+To obtain an explicit bound on growth, we count walks that may revisit a site only after more than four steps~\cite{PT}. This rules out immediate reversals and returns around a square. Classify each walk of length at least three by its final steps. The last two steps may be parallel, they may form a turn that does not complete a pattern \(a,b,-a\), or the walk may end in that pattern. Here \(a,b\) are orthogonal unit steps. The matrix \(M_4\) counts the possible next steps, with rows giving the initial class and columns the resulting class.
+\[
+ M_4=\begin{pmatrix}
+ 1&q-2&0\\ 1&q-3&1\\ 1&q-3&0
+ \end{pmatrix}.
+\]
+The final zero in the third row excludes the step \(-b\), which would close a square. Thus the series of allowed walks converges as long as \(s\ge0\) is below the positive zero of
+\[
+ D(s)=\det(I-sM_4)=1-(q-2)s-(q-2)s^2-s^3 .
+\]
+Indeed the spectral radius is an eigenvalue of the nonnegative matrix and \(D\) decreases strictly on the positive ray.
+
+With \(t=1/q\le1/6\) take \(s=t+t^2+2t^3\). Direct expansion gives
+\[
+ D(s)=t^3(2+3t-5t^2-5t^3-18t^4-12t^5-8t^6)>0 ,
+\]
+since the negative terms in parentheses have sum of magnitudes at most \(48t^2\). Hence \(K_d\ge\arctanh s>s+s^3/3>T_d\). Multiplying by \(q\) gives
+\[
+ x_d>B(q),\qquad B(q)=1+q^{-1}+\tfrac73q^{-2}.
+\]
+
+\subsection{Bounding the tail of the infrared integral}
+
+By \eqref{eq:ir} and symmetry of \(U\), \(x_d\le R_d=\E(1-U^2)^{-1}\). Put \(M_j=\E U^{2j}\). For every \(m\ge1\) and \(d\ge3\) we claim
+\begin{equation}\label{eq:tail}
+ R_d\le\sum_{j=0}^{m-1}M_j+\frac{2m-1}{d-2}M_{m-1}.
+\end{equation}
+For an increasing polynomial \(f\), integrate the derivative of
+\(\sin\theta_i\,f(U)\) over the torus and sum over \(i\). This gives
+\[
+ d\,\E[Uf(U)]
+ =\E\left[\left(1-d^{-1}\sum_i\cos^2\theta_i\right)f'(U)\right]
+ \le \E[(1-U^2)f'(U)] .
+\]
+Use \(f(u)=\sum_{j=0}^N u^{2m-1+2j}\). This gives
+\[
+ (1-u^2)f'(u)=(2m-1)u^{2m-2}+2u f(u)-(2m+2N+1)u^{2m+2N}.
+\]
+Discard the final nonpositive term and use monotone convergence on \(Uf(U)\). The resulting bound on \(\E[U^{2m}/(1-U^2)]\) proves \eqref{eq:tail}.
+
+The moment-generating series of one cosine has coefficients \(1/(4^j(j!)^2)\) at degree \(2j\) and zero at odd degrees. It is bounded coefficient by coefficient by \(\exp(z^2/4)\). Substituting \(z/d\) and raising to the power \(d\) yields \(M_j\le(2j-1)!!\,q^{-j}\). The first two nonconstant even moments are \(M_1=1/q\) and \(M_2=3/q^2-3/q^3\). For \(q\ge18\) use \(m=6\) in \eqref{eq:tail} to obtain
+\begin{align*}
+ q^3(R_d-1-q^{-1}-3q^{-2})
+ &\le12+\frac{105}q+\frac{945}{q^2}+\frac{20790}{(q-4)q^2}<26 .
+\end{align*}
+Write \(A_+(q)=1+q^{-1}+3q^{-2}+26q^{-3}\) for the resulting upper bound.
+
+\subsection{Comparing neighbouring dimensions}\label{sec:adjacent}
+
+For \(q\ge18\) we have
+\[
+ B(q-2)>A_+(q),\qquad
+ (1+2/q^2)B(q)-A_+(q)=\frac{4q(q-18)+14}{3q^4}>0 .
+\]
+For the first inequality we expand \(B(q-2)\) through \(q^{-3}\) and drop the positive tail. This gives \(B(q-2)-A_+(q)>(4q-38)/(3q^3)>0\). Hence \(x_{d-1}>B(q-2)>A_+(q)\ge x_d\).
+
+For the second comparison, H\"older's inequality shows that \(B\) is log-convex on the positive axis, since each summand is positive and log-convex. Using \((1-u)^{-1/2}\ge1+u/2\) for \(0<u<1\), we obtain
+\[
+ q\sqrt{K_{d-1}K_{d+1}}
+ >\frac{\sqrt{B(q-2)B(q+2)}}{\sqrt{1-4/q^2}}
+ \ge (1+2/q^2)B(q)>x_d .
+\]
+The three-term relative error in this range is bounded by
+\[
+ \frac{K_d-T_d}{K_d}< A_+(q)-B(q)=\frac{2}{3q^2}+\frac{26}{q^3}<0.01.
+\]
+
+\subsection{Numerical bounds in dimensions three through nine}\label{sec:small}
+
+Table~\ref{tab:finite} separates the bounds used in the proof from published estimates \(\widehat K_d\). For the three-term approximation \(T_d=1/q+1/q^2+7/(3q^3)\) we have
+\[
+ 0<\frac{K_d-T_d}{K_d}\le 1-\frac{T_d}{H_d}.
+\]
+We round \(L_d\) down, \(H_d\) up and the error bound up. For comparison we evaluate \(1-T_d/\widehat K_d\) at each published central value. The proof uses no numerical estimate of \(K_d\).
+
+\begin{table}[!ht]
+\centering
+\caption{Critical couplings and relative errors of \(T_d=1/q+1/q^2+7/(3q^3)\), where \(q=2d\). Parentheses give the authors' uncertainties in the last digits. Only \(L_d,H_d\) and the last column are rigorous bounds.}
+\label{tab:finite}
+\small
+\setlength{\tabcolsep}{4.4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrlrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Proved interval}&\multicolumn{2}{c}{Published estimate}& &\multicolumn{2}{c}{Relative error of \(T_d\)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){7-8}
+\(d\)&\(L_d\)&\(H_d\)&\(\widehat K_d\)&Source&\(T_d\)&Estimated&At most\\
+\midrule
+3 & 0.212348 & 0.253378 & 0.221654628(2) & \cite{FXL} & 0.205247 & 7.40\% & 19.00\% \\
+4 & 0.147452 & 0.155015 & 0.149693785(10) & \cite{LM4} & 0.145182 & 3.01\% & 6.35\% \\
+5 & 0.113244 & 0.115646 & 0.11391498(2) & \cite{LM56} & 0.112333 & 1.39\% & 2.87\% \\
+6 & 0.091628 & 0.093084 & 0.0922982(3) & \cite{LM56} & 0.091628 & 0.73\% & 1.57\% \\
+7 & 0.077380 & 0.078137 & 0.07770891(4) & \cite{Xiao} & 0.077381 & 0.42\% & 0.97\% \\
+8 & 0.066975 & 0.067416 & 0.067155(1) & \cite{BP} & 0.066976 & 0.27\% & 0.66\% \\
+9 & 0.059042 & 0.059320 & 0.059148(1) & \cite{BP} & 0.059042 & 0.18\% & 0.47\% \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+For \(d=8\), a separate Monte Carlo calculation gives \(0.067144(4)\)~\cite{Berche}, outside the uncertainty quoted for the series estimate in the table. The choice does not affect the proof.
+\end{minipage}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=.98cm,y=1cm,font=\small]
+\definecolor{ochre}{HTML}{A04317}
+\definecolor{rulegray}{HTML}{DCE3E5}
+\foreach \offset/\heading in {0/{Critical coupling per bond},8.15/{Relative error of \(T_d\) (log scale)}}{
+ \begin{scope}[shift={(\offset,0)}]
+ \node[anchor=west,font=\small\bfseries,ink] at (-.93,5.25) {\heading};
+ \foreach \d in {3,...,9}{
+   \draw[ink!60] ({.37+(\d-3)*.95},0)--++(0,-.08);
+   \node[anchor=north] at ({.37+(\d-3)*.95},-.065) {\d};
+ }
+ \node at (3.22,-.77) {Dimension \(d\)};
+ \end{scope}
+}
+\foreach \y/\tick in {0/0,.05/0.05,.10/0.10,.15/0.15,.20/0.20,.25/0.25}{
+ \draw[rulegray] (0,16*\y)--(6.45,16*\y);
+ \node[anchor=east] at (0,16*\y) {\tick};
+}
+\draw[ink,thick] (.07,4.55)--(.07,4.77) +(-.055,0)--+(.055,0);
+\draw[ink,thick] (.015,4.55)--(.125,4.55);
+\node[anchor=west,font=\footnotesize] at (.175,4.66) {Interval};
+\fill[sea] (1.87,4.66) circle (2pt);
+\node[anchor=west,font=\footnotesize] at (1.96,4.66) {Published \(\widehat K_d\)};
+\draw[ochre,thick] (4.62,4.66) ++(-.055,-.055) rectangle ++(.11,.11);
+\node[anchor=west,font=\footnotesize] at (4.72,4.66) {Formula \(T_d\)};
+\begin{scope}[shift={(8.15,0)}]
+ \foreach \y/\tick in {.1/0.1,.2/0.2,.5/0.5,1/1,2/2,5/5,10/10,20/20}{
+   \pgfmathsetmacro{\ly}{1.78*log10(\y*10)}
+   \draw[rulegray] (0,\ly)--(6.45,\ly);
+   \node[anchor=east] at (0,\ly) {\tick\%};
+ }
+ \draw[ochre,dashed] (0,1.78)--(6.45,1.78);
+ \fill[sea] (.13,4.66) circle (2pt);
+ \node[anchor=west,font=\footnotesize] at (.24,4.66) {Using \(\widehat K_d\)};
+ \draw[ink,line width=1.2pt] (2.96,4.66)--(3.21,4.66);
+ \node[anchor=west,font=\footnotesize] at (3.27,4.66) {Proved upper bound};
+\end{scope}
+% d / L / H / reported central value / T / approximate error and proved cap in basis points
+\foreach \d/\lo/\hi/\kc/\est/\ea/\eb in {
+3/0.212348/0.253378/0.221654628/0.205246914/740/1900,
+4/0.147452/0.155015/0.149693785/0.145182292/301/635,
+5/0.113244/0.115646/0.11391498/0.112333333/139/287,
+6/0.091628/0.093084/0.0922982/0.091628086/73/157,
+7/0.077380/0.078137/0.07770891/0.077380952/42/97,
+8/0.066975/0.067416/0.067155/0.066975911/27/66,
+9/0.059042/0.059320/0.059148/0.059042067/18/47
+}{
+ \pgfmathsetmacro{\X}{.37+(\d-3)*.95}
+ \draw[ink,line width=.85pt] (\X-.19,16*\lo)--(\X-.19,16*\hi);
+ \foreach \v in {\lo,\hi}{\draw[ink,line width=.85pt] (\X-.25,16*\v)--(\X-.13,16*\v);}
+ \fill[sea] (\X,16*\kc) circle (1.95pt);
+ \draw[ochre,thick] (\X+.19,16*\est) ++(-.055,-.055) rectangle ++(.11,.11);
+ \begin{scope}[shift={(8.15,0)}]
+ \pgfmathsetmacro{\ya}{1.78*log10(\ea/10)}
+ \pgfmathsetmacro{\yb}{1.78*log10(\eb/10)}
+ \draw[ink!40,line width=.75pt] (\X,\ya)--(\X,\yb);
+ \draw[ink,line width=1.25pt] (\X-.12,\yb)--(\X+.12,\yb);
+ \fill[sea] (\X,\ya) circle (2pt);
+ \end{scope}
+}
+\draw[ink!70,thin] (12.36,1.86)--(12.81,2.52);
+\node[fill=white,inner sep=1.4pt,font=\footnotesize,text=ink] at (13.16,2.68) {0.97\% at \(d=7\)};
+\end{tikzpicture}
+\caption{The left panel compares the three-term formula with published estimates and the bounds in Table~\ref{tab:finite}. On the right, the estimated error falls below one percent at \(d=6\). The proof guarantees this accuracy from \(d=7\) onwards.}
+\label{fig:dimension}
+\end{figure}
+
+\paragraph{Lower endpoints.}
+For \(d=3,4,5\) we use the memory-eight walk bounds of P\"onitz and Tittmann~\cite[Table~2]{PT}. Their upper bounds on the growth rate are \(4.7780,6.8303,8.8679\), respectively. Taking \(s\) to be the reciprocal of each number gives the lower bound \(s+s^3/3\). For \(d\ge6\) we use \(T_d\).
+
+\paragraph{Upper endpoints.}
+We divide the bound in \eqref{eq:tail} by \(q\) and use \(m=16\). We compute the required moments by the recursion
+\[
+ C_{1,j}=1,\qquad C_{d,j}=\sum_{k=0}^j\binom jk^2 C_{d-1,k},\qquad
+ M_j=\binom{2j}{j}\frac{C_{d,j}}{q^{2j}} .
+\]
+Here \(C_{d,j}\) sums the squared multinomial coefficients of degree \(j\) in \(d\) variables. The formula for \(M_j\) follows by counting closed walks of length \(2j\), with equally many positive and negative steps along each axis.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:compare}]
+The square-lattice value \(K_2=\tfrac12\log(1+\sqrt2)>0.44\)~\cite[Sec.~2.2]{DCT} lets us take \(L_2=0.44\). For \(3\le d\le8\), the displayed endpoints satisfy
+\[
+ dH_d<(d-1)L_{d-1},\qquad H_d^2<L_{d-1}L_{d+1}.
+\]
+For example, the closest log-convexity comparison in relative terms is
+\(155015^2<212348\cdot113244\) at \(d=4\), in millionths. The final column gives error bounds of \(0.97\%\) at \(d=7\) and \(0.66\%\) at \(d=8\). Section~\ref{sec:adjacent} covers \(d\ge9\).
+\end{proof}
+
+The intervals in Table~\ref{tab:finite} were chosen for the comparisons between dimensions. For the cubic lattice, Qiu~\cite{Qiu} and H\"ubner~\cite{Cubic} give narrower intervals. The lower certificate in~\cite{Cubic} assumes the binary64 arithmetic specified there.
+
+\paragraph{Numerical comparisons.}
+The estimates for \(d=3,\dots,7\) come from Monte Carlo simulations. For \(d=3\) we use the cumulant crossings of Ferrenberg, Xu and Landau~\cite[Eq.~(43)]{FXL}. For \(d=8,9\) we use the susceptibility extrapolations in Table~II of Butera and Pernici~\cite{BP}, which are separate from the formal expansion checked in Section~\ref{sec:check}. The sources assess uncertainties differently. For instance, the two estimates at \(d=8\) differ by more than their quoted uncertainties combined.
+
+\paragraph{Verifying the walk bounds.}
+The companion~\cite{Lean} verifies the three growth bounds without approximating eigenvalues. States are self-avoiding seven-step suffixes up to signed permutations of axes. Append a step unless some suffix now has zero displacement, and retain the last seven steps. If the last seven steps use \(k\) distinct axes, the \(2(d-k)\) signed steps along unused axes all lead to the same state up to symmetry. The resulting counting matrices \(M\) have \(1832,3287,3678\) states. For \(v=M^{12}\mathbf1\), integer comparisons verify \(v>0\) and \(Mv\le b v\) for the respective stated bounds \(b\). Iteration proves the required growth estimate.
+
+\section{The two highest powers in each coefficient polynomial}\label{sec:graphs}
+
+The degree bound in Section~\ref{sec:extract} singles out the coefficients of \(x^{2j}\) and \(x^{2j-1}\) in \(P_j\). They correspond to graphs using almost as many coordinate axes as possible. Fisher and Gaunt~\cite[Eq.~(3.10)]{FG} bounded the degree in \(d\) of the number of embeddings of a three-path graph per lattice site. We compute the two coefficients for every order by counting connected chord diagrams and evaluating the graph weights.
+
+As a check on the convention for \(K\), the first polynomials are
+\[
+ P_1=x^2,\qquad P_2=-\tfrac23x^3+x^4,\qquad P_3=-\tfrac53x^4-2x^5+4x^6.
+\]
+These agree with Krieg and Kopietz~\cite[Eq.~(S38)]{KK} upon setting their \(g=x\) and \(D=d\). For the graph calculation it is convenient to use \(v=\tanh K\). Write
+\[
+  H(v,q)=1/\chi_d(\arctanh v).
+\]
+The support argument of Section~\ref{sec:extract} applies to each individual bond variable \(v_e\). Since \(\tanh K=K+O(K^3)\) is odd, passing between \(K\) and \(v\) leaves the highest \(q\)-degrees at orders \(2n\) for \(n\ge2\) and \(2n-1\) for \(n\ge3\) unchanged.
+
+Let \(c_j\) be the number of pairings of \(2j\) points in fixed circular order, with a distinguished first position, such that no nonempty proper circular interval is a union of pairs. These are the connected chord diagrams~\cite{Mahmoud}. Indeed, in the graph joining crossing chords, any chord outside the component of the first chord must have both ends in a single gap of that component. Otherwise its two arcs would separate the component into nonempty groups that cannot cross. Conversely a closed proper interval separates two nonempty groups. With \(T(z)=\sum_{m\ge0}(2m-1)!!\,z^m\) and \((-1)!!=1\), filling the gaps of the component of the first chord with arbitrary pairings gives~\cite[arXiv version, Lemma~2.1]{Mahmoud}
+\[
+ T(z)=1+\sum_{j\ge1}c_j z^j T(z)^{2j}.
+\]
+In particular \(c_1=1\) and \(c_n=(n-1)\sum_{j=1}^{n-1} c_j c_{n-j}\) for \(n\ge2\). To see this, put \(C(y)=\sum_{j\ge1}c_j y^j,\ y=zT^2\). Differentiate \(C(y)=T-1\) using \(2z^2T'=T-1-zT\) to obtain \(2y CC'=C+C^2-y\).
+
+\begin{proposition}\label{prop:graphs}
+For \(n\ge2\) one has \([q^n v^{2n}]H=[x^{2n}]P_n=c_n\). For \(n\ge3\),
+\begin{equation}\label{eq:theta}
+ [q^{n-1}v^{2n-1}]H=[x^{2n-1}]P_n=
+ -2c_{n-1}-\frac23
+ \sum_{\substack{i+j+k=n-2\\i,j,k\ge0\\\text{at most one zero}}}
+ c_{i+1}c_{j+1}c_{k+1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Call a connected support containing a cycle and having no cut vertex a block. A block using \(b\) axes needs at least \(2b\) edges. A block other than a cycle contains a theta graph, that is, three internally disjoint paths joining two distinct vertices \(A,B\). Start with a cycle and add a chord or a path through an outside component with two distinct attachments. Such attachments exist in the absence of a cut vertex.
+
+Every axis in the block but absent from the theta graph needs at least two further edges. Every coordinate separating \(A,B\) must occur along each of the three paths. Other coordinates used in the theta graph occur at least twice there. With at most \(2b+1\) edges allowed in the block, a theta graph must therefore join adjacent lattice sites, use their separating axis exactly once per path, and use every other axis twice, in opposite directions within a single path. There can be no further edges. Indeed, another path between distinct old vertices needs an old axis as well as two steps per new axis. This exceeds the budget. This reasoning also excludes a noncycle at order \(2b\).
+
+\emph{Cycles.}
+On a cycle of length \(L\) the correlation at separation \(h\) is \((v^h+v^{L-h})/(1+v^L)\). Every row of the correlation matrix has the same sum \(S\), so \(W=L/S\). After subtracting the isolated vertices and the single-edge corrections, the terms of \(W\) supported on the whole cycle are
+\[
+ 2L\,\frac{1-v}{1+v}\frac{v^L}{1-v^L}.
+\]
+Thus the coefficients at degrees \(L,L+1\) are \(2L,-4L\). For \(L=2b\) a cycle using \(b\) axes uses each twice. In a traversal starting at a fixed site, revisiting a site is equivalent to closing a proper interval of the corresponding pairing. The leading number of embeddings per site is consequently
+\[
+ c_b\,\frac{2^b(d)_b}{2L}=\frac{c_b}{2L}q^b+O(q^{b-1}),
+\]
+dividing by the \(2L\) choices of starting vertex and orientation. Since the lattice is bipartite, no odd cycle occurs. This gives the entire first formula and the first term of \eqref{eq:theta}.
+
+\emph{Theta graphs.}
+A path of length \(2i+1\) has a single distinguished step in the separating direction. Add a dummy partner for this step at the end of the word. If a proper interval is closed under pairing, either that interval or its complement avoids the dummy step. The part that avoids it gives a return in the original path. Conversely, every return yields a closed interval. Thus there are \(c_{i+1}\) allowed pairing patterns. The three paths use disjoint transverse axes, so cannot meet internally. At most one may consist of a single edge. The leading embedding count per site is the sum in \eqref{eq:theta} times \(q^{n-1}/(2\cdot3!)\), dividing by the choices of endpoint and path order. It remains to show that the coefficient of the product of all distinct edge variables in \(W\) is \(-8\).
+
+Eliminate an internal spin \(U\) of degree two, with neighbours \(X,Y\) and incident variables \(s,b\). Summing over \(U\) inserts the effective bond \(sb\), allowing parallel bonds. Its conditional mean is \(\alpha X+\gamma Y\), with
+\[
+ \alpha=\frac{s(1-b^2)}{1-s^2b^2},\qquad
+ \gamma=\frac{b(1-s^2)}{1-s^2b^2}.
+\]
+The residual spin \(U-\alpha X-\gamma Y\) is orthogonal to all the retained spins. In these coordinates the correlation matrix is block diagonal, and the vector of ones in the quadratic form for \(W\) has first coordinate \(1-\alpha-\gamma\). Hence
+\[
+ W_{\rm old}-W_{\rm new}
+ =\frac{(1-\alpha-\gamma)^2}{1-\alpha^2-\gamma^2-2\alpha\gamma G_{XY}}
+ \equiv 1-2s-2b+2sb+2sbG_{XY}\pmod{(s^2,b^2)} .
+\]
+Only the part of \(G_{XY}\) independent of the effective bond \(sb\) can contribute. For the last term to contain the desired product, \(G_{XY}\) would have to contain precisely the remaining edges. Their set of odd vertices is \(\{A,B\}\triangle\{X,Y\}\), whereas each monomial of \(G_{XY}\) must have odd set \(\{X,Y\}\). To see this, flip any spin and reverse the signs of its incident bonds. The correlation changes sign exactly when that spin is \(X\) or \(Y\). The other terms miss a remaining edge. Thus elimination preserves the coefficient. At three parallel bonds \(u_1,u_2,u_3\) the value is \(W=1+\prod_i(1-u_i)/(1+u_i)\), with coefficient \((-2)^3=-8\). Multiplying by the embedding factor proves \eqref{eq:theta}.
+\end{proof}
+
+\begin{corollary}
+For Lebesgue-almost every real \(x\),
+\[
+ 0<\limsup_{j\to\infty}\left(\frac{|P_j(x)|}{j!}\right)^{1/j}<\infty .
+\]
+Thus the inverse-susceptibility series at such a fixed \(x\) has zero ordinary radius of convergence and a finite positive Borel radius.
+\end{corollary}
+\begin{proof}
+The upper bound follows from the Cauchy estimates in Section~\ref{sec:extract} and the degree bound on each bounded interval. For the lower bound note that \(c_j\ge(j-1)!\). Match the first \(j\) points to the last \(j\) by a bijection that pairs 1 with \(j+1\). Every other chord crosses this chord.
+
+Factor \(P_j(x)=c_j\prod_{\ell=1}^{2j}(x-z_{j\ell})\) for \(j\ge2\). On any bounded interval, the integral of \(\log^-|x-z|\) is at most two, uniformly in complex \(z\), by comparison with the integral about its real part. Here \(\log^- u=\max(0,-\log u)\). Fatou's lemma shows that \(j^{-1}\sum_\ell\log^-|x-z_{j\ell}|\) has finite lower limit almost everywhere. Along a subsequence depending on \(x\) this gives \(|P_j(x)|\ge(j-1)!\exp(-C(x)j)\). Take a countable cover by intervals.
+\end{proof}
+For \(x>1\) the assertion concerns the formal polynomials, since \(x_d\to1\). This divergence result does not settle whether the series for \(qK_d\) converges. Solving \eqref{eq:formal} mixes many coefficients, and this argument gives no lower bound for \(|a_j|\).
+
+\section{An eleventh-order consistency check}\label{sec:check}
+
+The support bound makes it possible to test a specific coefficient with fewer input data than a direct calculation would require. In their preprint, Butera and Pernici~\cite{BP} give a series for the susceptibility in Table~I and a series for \(1/(qK_d)\) in equation~(12). We test whether the two agree at order eleven. Throughout this section we use arXiv version~1. The asymptotic estimates in Theorem~\ref{thm:main} use none of its numerical data.
+
+Set \(R=1/A(t)\) and \(y=\tanh(t/R)/t\), the formal series for \(1/(qK_d)\) and \(q\tanh K_d\), respectively. Let \(R_{\rm BP}\) denote the printed series. Let \(H_{20}\) be the reciprocal of the susceptibility in Table~I computed modulo \(v^{21}\). This truncation is in \(v\). After substituting \(v=ty\) and \(q=1/t\), higher powers of \(v\) can still contribute at order \(t^{11}\). With \(y_{\rm BP}=\tanh(t/R_{\rm BP})/t\) the resulting polynomial gives
+\[
+  H_{20}(t y_{\rm BP},1/t)=-\frac{19\,427\,012\,541}{5}t^{11}+O(t^{12}).
+\]
+To reproduce this calculation one may write the table as \(\sum_m b_m(q)v^m\) and use
+\(h_0=1,\ h_m=-\sum_{i=1}^{m} b_i h_{m-i}\) for the rows of the reciprocal. The companion files~\cite{Lean} include the inputs and exact arithmetic.
+
+Only two further terms can affect this residual. The substitution sends \(v^m q^k\) to \(t^{m-k}y^m\), with \(2k\le m\) for \(m\ge2\). For \(m>20\) and \(m-k\le11\), the only possibilities are \((21,10)\) and \((22,11)\). Both use just \(y(0)=1\). Even without evaluating the theta weight, the required cancellation is impossible. The cycle contributions are integers. The theta contribution belongs to \(\frac1{12}\Z\), by the path ordering factor and integrality of formal inversion in the individual edge variables. The required sum has denominator five.
+
+To determine the correction, we evaluate the recurrence for the connected chord counts. It gives \(c_{10}=202\,601\,898\), \(c_{11}=4\,342\,263\,000\), and the ordered sum in \eqref{eq:theta} is \(90\,725\,856\). Hence
+\[
+ [q^{10}v^{21}]H=-465\,687\,700,\qquad
+ [q^{11}v^{22}]H=4\,342\,263\,000.
+\]
+Their sum is \(3\,876\,575\,300\). Since \(y=1/R+O(t^2)\) and \(R(0)=1\), increasing \([t^{11}]R\) by \(\delta\) decreases \([t^{11}]y\) by \(\delta\). As \(H(ty,1/t)=1-y+O(t)\), the residual at order eleven then increases by \(\delta\). We conclude that, \emph{conditional on Table~I},
+\begin{align*}
+ [t^{11}]R
+ &=\frac{164\,976\,684\,314}{22\,275}+\frac{44\,136\,041}{5}
+   =\frac{361\,602\,746\,969}{22\,275},\\
+ [t^{11}]A&=-8\,004\,275,\qquad [t^{11}]y=-\frac{44\,136\,041}{5}.
+\end{align*}
+There is a useful diagnostic for the size of the discrepancy. Converting the printed series to the bond variable gives \([t^{11}]y_{\rm BP}=[t^{12}]y_{\rm BP}=0\) exactly. Thus its last two terms in \(R\) coincide with those obtained by setting both of these coefficients of \(y\) to zero. This algebraic observation does not determine the correct twelfth coefficient.
+
+\paragraph{Cross-checks.}
+A separate calculation inverts the series in \(v\) at \(q=0,2,\ldots,40\), interpolates the rows by exact finite differences and solves first for \(y\). It reproduces the values above. We also checked the needed entries of Table~I against the higher susceptibilities in Tables~IV--X. The check combines identities for the inverse field at prescribed magnetization with a separate enumeration of connected sets of up to seven sites in dimensions one through four. In the extracted text of Table~IV at order 18 we read the doubled minus signs on \(q^{12}\) and \(q^7\) as single minuses. See~\cite{Lean} for details. The tables may share errors.
+
+\section{Scope of the computer checks}
+
+The Lean companion~\cite{Lean} verifies parts of both proofs. For Theorem~\ref{thm:main} it checks the queue and path inequalities, the counts of repeated axes, pairings and assignments, and the product estimate under the two-point bound. It also checks the finite contact identity, the implication of association used in the remainder estimate, and steps in division, root estimation and truncation. For Corollary~\ref{cor:hankel} it proves the determinant comparison given the integral lower bound and the entrywise error estimate.
+
+For Theorem~\ref{thm:compare}, Lean checks the arithmetic of the rigorous bounds in Table~\ref{tab:finite} given the walk bounds and the infrared moment inequality. A Python program verifies the walk bounds by integer arithmetic. The published estimates play no role in either check. For Section~\ref{sec:check}, Lean verifies the finite convolutions, change of variables, chord recurrence, theta sum and coefficient arithmetic.
+
+Neither theorem is fully formalized. The infinite-volume estimates, the passage from correlations to histories, the complex analysis and the graph classification rely on the written proofs. The input data and the separate higher-susceptibility check also lie outside Lean.
+
+\newpage
+\section{Summary and discussion}\label{sec:discussion}
+
+The fractional decrease in \(K_d\) is greatest in passing from the square lattice to the cubic lattice. By strict log-convexity, each subsequent increase in dimension reduces the critical coupling per bond by a smaller percentage than the last. Yet at every step from \(d\) to \(d+1\) it exceeds the mean-field prediction of \(1/(d+1)\), so the total critical coupling \(2dK_d\) decreases strictly towards one.
+
+Both comparisons are more delicate than the leading correction to mean-field theory might suggest. The terms of relative order \(1/d\) in \(K_d\) cancel in the ratios that decide the two inequalities. Substituting the first three terms of Theorem~\ref{thm:main} at successive dimensions gives
+\[
+  \frac{K_dK_{d+2}}{K_{d+1}^2}
+    =1+\frac{1}{d^2}+O(d^{-3}),
+  \qquad
+  \frac{(d+1)K_{d+1}}{dK_d}
+    =1-\frac{1}{2d^2}+O(d^{-3}).
+\]
+The error of order \(d^{-3}\) is small enough to decide both signs for large \(d\), although the proof gives no useful estimate of how large \(d\) must be. In Theorem~\ref{thm:compare} we obtain both inequalities for every \(d\ge2\) by combining lower bounds from counting walks with upper bounds from the infrared integral. These bounds also guarantee that the three-term approximation \(T_d\) underestimates \(K_d\) by less than one percent for every \(d\ge7\).
+
+For large \(d\), Theorem~\ref{thm:main} gives much finer control of the location of the transition. By normalizing the magnetic response before expanding it, we obtain an error bound that holds at every order, uniformly up to the point where the susceptibility diverges. Since \(p!\le p^p\), the bound \(C^p p!/(2d)^p\) falls below \(2^{-p}\) when \(p<d/C\). We can thus achieve exponentially small error by letting the number of terms grow in proportion to \(d\).
+
+Exponential accuracy as \(d\) grows leaves open whether the expansion determines the critical coupling in three dimensions. The divergence result of Section~\ref{sec:graphs} applies to the inverse susceptibility at almost every \emph{fixed} total coupling. When we solve for its zero, cancellations between coefficients may change the convergence properties of the series. Even if the resulting series for \(2dK_d\) admits a Borel sum, identifying that sum with the physical critical coupling requires a further argument. For instance, adding \(e^{-2d}\) to \(2dK_d\) would preserve every coefficient and a remainder bound of the same form, yet change the value of \(K_3\).
+
+\subsection*{Authorship and use of AI}
+K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+
+\begin{thebibliography}{99}
+\fontsize{9.5}{11.4}\selectfont\setlength{\itemsep}{1.8pt}\setlength{\parsep}{0pt}
+\bibitem{FG} M. E. Fisher and D. S. Gaunt. Ising model and self-avoiding walks on hypercubical lattices and “high-density” expansions. \emph{Phys. Rev.} \textbf{133} (1964), A224--A239. \doi{10.1103/PhysRev.133.A224}.
+
+\bibitem{GF} P. R. Gerber and M. E. Fisher. Critical temperatures of classical \(n\)-vector models on hypercubic lattices. \emph{Phys. Rev. B} \textbf{10} (1974), 4697--4703. \doi{10.1103/PhysRevB.10.4697}.
+
+\bibitem{BF} J. Bricmont and J.-R. Fontaine, with an appendix by E. Speer. Perturbation about the mean field critical point. \emph{Comm. Math. Phys.} \textbf{86} (1982), 337--362. \doi{10.1007/BF01212173}.
+
+\bibitem{BP} P. Butera and M. Pernici. The high-temperature expansions of the higher susceptibilities for the Ising model in general dimension \(d\). \arx{1209.3592v1}, especially Tables I and IV--X and equation (12). Journal article in \emph{Phys. Rev. E} \textbf{86} (2012), 011139. \doi{10.1103/PhysRevE.86.011139}.
+
+\bibitem{star} W. Janke, B. Berche, C. Chatelain, P.-E. Berche and M. Hellmund. Quenched disordered ferromagnets. \emph{PoS} \textbf{LAT2005}, 018, \href{https://www.physik.uni-leipzig.de/~janke/Paper/LAT2005_018-1.pdf\#page=9}{pp.~9--11}.
+
+\bibitem{HS} T. Hara and G. Slade. The self-avoiding-walk and percolation critical points in high dimensions. \emph{Combin. Probab. Comput.} \textbf{4} (1995), 197--215. \doi{10.1017/S0963548300001607}.
+
+\bibitem{Graham} B. T. Graham. Borel-type bounds for the self-avoiding walk connective constant. \emph{J. Phys. A} \textbf{43} (2010), 235001. \doi{10.1088/1751-8113/43/23/235001}. \arx{0911.5163}.
+
+\bibitem{vdHS} R. van der Hofstad and G. Slade. Asymptotic expansions in \(n^{-1}\) for percolation critical values on the \(n\)-cube and \(\Z^n\). \arx{math/0401073}, Theorem~1.1.
+
+\bibitem{Sakai} A. Sakai. Lace expansion for the Ising model. \arx{math-ph/0510093}.
+\bibitem{Sakai2} A. Sakai. Correct bounds on the Ising lace-expansion coefficients. \arx{2003.09856}.
+
+\bibitem{AG} M. Aizenman and G. Grimmett. \href{https://www.statslab.cam.ac.uk/~grg1000/papers/jsp63-817.pdf}{Strict monotonicity for critical points in percolation and ferromagnetic models}. \emph{J. Stat. Phys.} \textbf{63} (1991), 817--835.
+
+\bibitem{DCT} H. Duminil-Copin and V. Tassion. A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model. \emph{Comm. Math. Phys.} \textbf{343} (2016), 725--745. \doi{10.1007/s00220-015-2480-z}. Correction, \doi{10.1007/s00220-018-3118-8}. We use \arx{1502.03050v3}.
+
+\bibitem{KS} D. G. Kelly and S. Sherman. General Griffiths' inequalities on correlations in Ising ferromagnets. \emph{J. Math. Phys.} \textbf{9} (1968), 466--484. \doi{10.1063/1.1664600}.
+
+\bibitem{FSS} J. Fr\"ohlich, B. Simon and T. Spencer. \href{https://math.caltech.edu/SimonPapers/65.pdf}{Infrared bounds, phase transitions and continuous symmetry breaking}. \emph{Comm. Math. Phys.} \textbf{50} (1976), 79--95.
+
+\bibitem{BKLS} J. Bricmont, H. Kesten, J. L. Lebowitz and R. H. Schonmann. A note on the Ising model in high dimensions. \emph{Comm. Math. Phys.} \textbf{122} (1989), 597--607. \doi{10.1007/BF01256495}.
+
+\bibitem{FKG} C. M. Fortuin, P. W. Kasteleyn and J. Ginibre. \href{https://pdos.csail.mit.edu/~petar/behind/bib/fkg.pdf}{Correlation inequalities on some partially ordered sets}. \emph{Comm. Math. Phys.} \textbf{22} (1971), 89--103.
+
+\bibitem{FJS} S. Fallat, C. R. Johnson and A. D. Sokal. Total positivity of sums, Hadamard products and Hadamard powers: results and counterexamples. \arx{1612.02210}, Lemma~2.4.
+
+\bibitem{Fisher} M. E. Fisher. Critical temperatures of anisotropic Ising lattices. II. General upper bounds. \emph{Phys. Rev.} \textbf{162} (1967), 480. \doi{10.1103/PhysRev.162.480}.
+
+\bibitem{PT} A. P\"onitz and P. Tittmann. Improved upper bounds for self-avoiding walks in \(\Z^d\). \emph{Electron. J. Combin.} \textbf{7} (2000), R21. \doi{10.37236/1499}.
+
+\bibitem{FXL} A. M. Ferrenberg, J. Xu and D. P. Landau. Pushing the limits of Monte Carlo simulations for the three-dimensional Ising model. \emph{Phys. Rev. E} \textbf{97} (2018), 043301. \doi{10.1103/PhysRevE.97.043301}. \href{https://arxiv.org/pdf/1806.03558\#page=10}{Equation (43)} and Table X.
+
+\bibitem{LM4} P. H. Lundow and K. Markstr\"om. Revising the universality class of the four-dimensional Ising model. \emph{Nucl. Phys. B} \textbf{993} (2023), 116256. \doi{10.1016/j.nuclphysb.2023.116256}. \href{https://arxiv.org/pdf/2209.05292\#page=14}{Preprint, Sec.~VIII.C}.
+
+\bibitem{LM56} P. H. Lundow and K. Markstr\"om. The discontinuity of the specific heat for the 5D Ising model. \emph{Nucl. Phys. B} \textbf{895} (2015), 305--318. \doi{10.1016/j.nuclphysb.2015.04.013}. \href{https://arxiv.org/pdf/1502.07613\#page=3}{Preprint, p.~3} and \href{https://arxiv.org/pdf/1502.07613\#page=7}{p.~7}.
+
+\bibitem{Xiao} T. Xiao, Z. Li, Z. Zhou, S. Fang and Y. Deng. Finite-size scaling of the high-dimensional Ising model in the loop representation. \emph{Phys. Rev. E} \textbf{109} (2024), 034125. \doi{10.1103/PhysRevE.109.034125}. \href{https://arxiv.org/pdf/2310.11712\#page=6}{Sec.~III.A}.
+
+\bibitem{Berche} B. Berche, C. Chatelain, C. Dhall, R. Kenna, R. Low and J.-C. Walter. Extended scaling in high dimensions. \emph{J. Stat. Mech.} (2008), P11010. \doi{10.1088/1742-5468/2008/11/P11010}. \href{https://arxiv.org/pdf/0807.2546\#page=14}{Table 2}.
+
+\bibitem{Qiu} Z. Qiu. Upper and lower bounds for the critical point of the three-dimensional Ising model. \arx{2611.31872}.
+
+\bibitem{Cubic} K. H\"ubner. Two finite certificates for the critical coupling of the simple-cubic Ising model. \href{https://hexagonmath.org/2612.04854v1}{Hexagon 2612.04854v1} (2026).
+
+\bibitem{KK} J. Krieg and P. Kopietz. Exact renormalization group for quantum spin systems. \arx{1807.02524}, Supplement.
+
+\bibitem{Mahmoud} A. A. Mahmoud and K. Yeats. Connected chord diagrams and the combinatorics of asymptotic expansions. \emph{J. Integer Seq.} \textbf{25} (2022), Article 22.7.5. \arx{2010.06550}.
+
+\bibitem{Lean} K. H\"ubner. \emph{High-dimensional Ising expansion. Lean and exact arithmetic companion}, v1.2.1 (2026). \href{https://github.com/huebner21/ising-high-dimensional-expansion/tree/d8424e1fa1fd978bf48d3f8eb1d4053277aa53df}{GitHub, revision \texttt{d8424e1fa1fd}}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=20mm,bottom=17mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{xcolor,fancyhdr,titlesec,booktabs,tikz}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{006660}
+\usepackage[unicode,colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\newcommand{\PaperTitle}{Strict log-convexity and the high-dimensional expansion of the Ising critical coupling}
+\newcommand{\ShortTitle}{The Ising critical coupling across dimensions}
+\hypersetup{pdftitle={The Ising critical coupling across dimensions},pdfauthor={K. Hübner},
+  pdfsubject={Asymptotics in inverse dimension},pdfkeywords={Ising model, critical coupling, inverse susceptibility, Borel transform, chord diagrams}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\ShortTitle}
+\fancyhead[R]{\small\color{sea}K. H\"ubner}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\invchi}{\chi_d(x/q)^{-1}}
+\newcommand{\spins}[1]{\langle #1\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}The Ising critical coupling across dimensions\par}
+\vspace{2.8mm}
+\noindent For the nearest-neighbour Ising ferromagnet in zero field, let \(K_d\) be the critical coupling per bond on the hypercubic lattice in spatial dimension \(d\). We prove that, for every \(d\ge2\),
+\[
+  \boxed{K_dK_{d+2}>K_{d+1}^2}\qquad (d+1)K_{d+1}<dK_d.
+\]
+Each added dimension produces a smaller percentage drop in \(K_d\). The drop still exceeds the mean-field prediction of \(1/(d+1)\). These comparisons use only rigorous bounds.
+\begin{table}[!ht]
+\centering
+\caption{Critical couplings and relative errors of \(T_d=1/q+1/q^2+7/(3q^3)\), where \(q=2d\). Parentheses give the authors' uncertainties in the last digits. Only \(L_d,H_d\) and the last column are rigorous bounds.}
+\label{tab:finite}
+\small
+\setlength{\tabcolsep}{4.4pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrlrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Proved interval}&\multicolumn{2}{c}{Published estimate}& &\multicolumn{2}{c}{Relative error of \(T_d\)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){7-8}
+\(d\)&\(L_d\)&\(H_d\)&\(\widehat K_d\)&Source&\(T_d\)&Estimated&At most\\
+\midrule
+3 & 0.212348 & 0.253378 & 0.221654628(2) & \href{https://arxiv.org/pdf/1806.03558\#page=10}{[20]} & 0.205247 & 7.40\% & 19.00\% \\
+4 & 0.147452 & 0.155015 & 0.149693785(10) & \href{https://arxiv.org/pdf/2209.05292\#page=14}{[21]} & 0.145182 & 3.01\% & 6.35\% \\
+5 & 0.113244 & 0.115646 & 0.11391498(2) & \href{https://arxiv.org/pdf/1502.07613\#page=3}{[22]} & 0.112333 & 1.39\% & 2.87\% \\
+6 & 0.091628 & 0.093084 & 0.0922982(3) & \href{https://arxiv.org/pdf/1502.07613\#page=7}{[22]} & 0.091628 & 0.73\% & 1.57\% \\
+7 & 0.077380 & 0.078137 & 0.07770891(4) & \href{https://arxiv.org/pdf/2310.11712\#page=6}{[23]} & 0.077381 & 0.42\% & 0.97\% \\
+8 & 0.066975 & 0.067416 & 0.067155(1) & \href{https://arxiv.org/pdf/1209.3592\#page=10}{[4]} & 0.066976 & 0.27\% & 0.66\% \\
+9 & 0.059042 & 0.059320 & 0.059148(1) & \href{https://arxiv.org/pdf/1209.3592\#page=10}{[4]} & 0.059042 & 0.18\% & 0.47\% \\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+For \(d=8\), a separate Monte Carlo calculation gives \(0.067144(4)\)~\href{https://arxiv.org/pdf/0807.2546\#page=14}{[24]}, outside the uncertainty quoted for the series estimate in the table. The choice does not affect the proof.
+\end{minipage}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=.98cm,y=1cm,font=\small]
+\definecolor{ochre}{HTML}{A04317}
+\definecolor{rulegray}{HTML}{DCE3E5}
+\foreach \offset/\heading in {0/{Critical coupling per bond},8.15/{Relative error of \(T_d\) (log scale)}}{
+ \begin{scope}[shift={(\offset,0)}]
+ \node[anchor=west,font=\small\bfseries,ink] at (-.93,5.25) {\heading};
+ \foreach \d in {3,...,9}{
+   \draw[ink!60] ({.37+(\d-3)*.95},0)--++(0,-.08);
+   \node[anchor=north] at ({.37+(\d-3)*.95},-.065) {\d};
+ }
+ \node at (3.22,-.77) {Dimension \(d\)};
+ \end{scope}
+}
+\foreach \y/\tick in {0/0,.05/0.05,.10/0.10,.15/0.15,.20/0.20,.25/0.25}{
+ \draw[rulegray] (0,16*\y)--(6.45,16*\y);
+ \node[anchor=east] at (0,16*\y) {\tick};
+}
+\draw[ink,thick] (.07,4.55)--(.07,4.77) +(-.055,0)--+(.055,0);
+\draw[ink,thick] (.015,4.55)--(.125,4.55);
+\node[anchor=west,font=\footnotesize] at (.175,4.66) {Interval};
+\fill[sea] (1.87,4.66) circle (2pt);
+\node[anchor=west,font=\footnotesize] at (1.96,4.66) {Published \(\widehat K_d\)};
+\draw[ochre,thick] (4.62,4.66) ++(-.055,-.055) rectangle ++(.11,.11);
+\node[anchor=west,font=\footnotesize] at (4.72,4.66) {Formula \(T_d\)};
+\begin{scope}[shift={(8.15,0)}]
+ \foreach \y/\tick in {.1/0.1,.2/0.2,.5/0.5,1/1,2/2,5/5,10/10,20/20}{
+   \pgfmathsetmacro{\ly}{1.78*log10(\y*10)}
+   \draw[rulegray] (0,\ly)--(6.45,\ly);
+   \node[anchor=east] at (0,\ly) {\tick\%};
+ }
+ \draw[ochre,dashed] (0,1.78)--(6.45,1.78);
+ \fill[sea] (.13,4.66) circle (2pt);
+ \node[anchor=west,font=\footnotesize] at (.24,4.66) {Using \(\widehat K_d\)};
+ \draw[ink,line width=1.2pt] (2.96,4.66)--(3.21,4.66);
+ \node[anchor=west,font=\footnotesize] at (3.27,4.66) {Proved upper bound};
+\end{scope}
+% d / L / H / reported central value / T / approximate error and proved cap in basis points
+\foreach \d/\lo/\hi/\kc/\est/\ea/\eb in {
+3/0.212348/0.253378/0.221654628/0.205246914/740/1900,
+4/0.147452/0.155015/0.149693785/0.145182292/301/635,
+5/0.113244/0.115646/0.11391498/0.112333333/139/287,
+6/0.091628/0.093084/0.0922982/0.091628086/73/157,
+7/0.077380/0.078137/0.07770891/0.077380952/42/97,
+8/0.066975/0.067416/0.067155/0.066975911/27/66,
+9/0.059042/0.059320/0.059148/0.059042067/18/47
+}{
+ \pgfmathsetmacro{\X}{.37+(\d-3)*.95}
+ \draw[ink,line width=.85pt] (\X-.19,16*\lo)--(\X-.19,16*\hi);
+ \foreach \v in {\lo,\hi}{\draw[ink,line width=.85pt] (\X-.25,16*\v)--(\X-.13,16*\v);}
+ \fill[sea] (\X,16*\kc) circle (1.95pt);
+ \draw[ochre,thick] (\X+.19,16*\est) ++(-.055,-.055) rectangle ++(.11,.11);
+ \begin{scope}[shift={(8.15,0)}]
+ \pgfmathsetmacro{\ya}{1.78*log10(\ea/10)}
+ \pgfmathsetmacro{\yb}{1.78*log10(\eb/10)}
+ \draw[ink!40,line width=.75pt] (\X,\ya)--(\X,\yb);
+ \draw[ink,line width=1.25pt] (\X-.12,\yb)--(\X+.12,\yb);
+ \fill[sea] (\X,\ya) circle (2pt);
+ \end{scope}
+}
+\draw[ink!70,thin] (12.36,1.86)--(12.81,2.52);
+\node[fill=white,inner sep=1.4pt,font=\footnotesize,text=ink] at (13.16,2.68) {0.97\% at \(d=7\)};
+\end{tikzpicture}
+\caption{The left panel compares the three-term formula with published estimates and the bounds in Table~\ref{tab:finite}. On the right, the estimated error falls below one percent at \(d=6\). The proof guarantees this accuracy from \(d=7\) onwards.}
+\label{fig:dimension}
+\end{figure}
+
+\paragraph{Reading the table.}
+The estimated relative error is \(1-T_d/\widehat K_d\). The proved upper bound is \(1-T_d/H_d\), rounded up. Theorem~2 guarantees a relative error below one percent for every \(d\ge7\). The bounds are designed for comparing dimensions. Tighter intervals are available in dimension three.
+
+\medskip
+\noindent{\small The source numbers link to Monte Carlo results by Ferrenberg, Xu and Landau [20], Lundow and Markstr\"om [21, 22], Xiao et al.\ [23] and Berche et al.\ [24], and to the susceptibility estimates of Butera and Pernici [4].}
+\vfill
+\noindent{\small\textit{\PaperTitle}, Section 7.4.}
+\end{document}

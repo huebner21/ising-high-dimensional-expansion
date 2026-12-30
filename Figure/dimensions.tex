@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=262mm,paperheight=161mm,left=13mm,right=13mm,top=11mm,bottom=8mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newpxtext,newpxmath,tikz,microtype}
+\usepackage[unicode,pdftitle={The critical coupling across dimensions},pdfauthor={K. Hübner}]{hyperref}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{006660}
+\definecolor{rust}{HTML}{AA4821}
+\definecolor{fog}{HTML}{DBE4E6}
+\begin{document}
+\color{ink}
+{\large\bfseries\color{sea}Nearest-neighbour Ising model\hfill K. H\"ubner\par}
+\vspace{2.5mm}
+{\LARGE\bfseries The critical coupling across dimensions\par}
+\vspace{2mm}
+With \(q=2d\), the three-term estimate \(T_d=1/q+1/q^2+7/(3q^3)\) is within one percent of \(K_d\) for every \(d\ge7\).\par
+\vspace{5mm}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,-1.7) rectangle (23.45,8.35);
+\foreach \offset/\titletext in {1.1/{Critical coupling per bond},13.2/{Upper bound on relative error (\%)}}{
+\begin{scope}[shift={(\offset,0)}]
+\node[anchor=west,font=\large\bfseries] at (-1.1,7.99) {\titletext};
+\draw[ink!60] (0,0)--(10,0);
+\foreach \d in {3,...,20}{
+ \draw[ink!60] ({.25+(\d-3)*.55},0)--++(0,-.08);
+ \node[anchor=north,font=\small] at ({.25+(\d-3)*.55},-.07) {\d};
+}
+\node at (4.95,-.83) {Dimension \(d\)};
+\end{scope}}
+\begin{scope}[shift={(1.1,0)}]
+\foreach \y/\tick in {0/0,.05/0.05,.10/0.10,.15/0.15,.20/0.20,.25/0.25}{
+ \draw[fog] (0,26*\y)--(10,26*\y);
+ \node[anchor=east,font=\small] at (0,26*\y) {\tick};
+}
+\draw[ink,line width=1.4pt] (.06,7)--(.42,7);
+\node[anchor=west,font=\small] at (.51,7) {Interval for \(K_d\)};
+\fill[rust] (4.09,7) ++(-.062,-.062) rectangle ++(.124,.124);
+\node[anchor=west,font=\small] at (4.22,7) {One term \(1/q\)};
+\fill[sea] (7.14,7) circle (2.1pt);
+\node[anchor=west,font=\small] at (7.28,7) {Three terms \(T_d\)};
+\end{scope}
+\begin{scope}[shift={(13.2,0)}]
+\foreach \y in {.05,.1,.2,.5,1,2,5,10,20,50}{
+ \pgfmathsetmacro{\ly}{2.12*log10(\y*20)}
+ \draw[fog] (0,\ly)--(10,\ly);
+ \node[anchor=east,font=\small] at (0,\ly) {\pgfmathprintnumber[fixed,precision=2]{\y}};
+}
+\draw[sea!64,dashed] (0,2.758)--(10,2.758);
+\node[anchor=south west,sea,font=\small] at (8.48,2.77) {1\%};
+\node[anchor=west,font=\small] at (-.08,7) {Logarithmic scale};
+\fill[rust] (4.09,7) ++(-.062,-.062) rectangle ++(.124,.124);
+\node[anchor=west,font=\small] at (4.22,7) {One term \(1/q\)};
+\fill[sea] (7.14,7) circle (2.1pt);
+\node[anchor=west,font=\small] at (7.28,7) {Three terms \(T_d\)};
+\draw[sea] (2.45,2.73) circle (4.2pt) ++(-.08,-.13)--(1.75,1.52);
+\node[anchor=north,fill=white,inner sep=1pt,text=sea,font=\small] at (1.75,1.54) {0.97\% at \(d=7\)};
+\end{scope}
+% d / lower and upper endpoints as decimals / error bounds in basis points
+\foreach \d/\lo/\hi/\ea/\eb in {
+3/0.212348/0.253378/3423/1900,
+4/0.147452/0.155015/1937/635,
+5/0.113244/0.115646/1353/287,
+6/0.091628/0.093084/1048/157,
+7/0.077380/0.078137/859/97,
+8/0.066975/0.067416/730/66,
+9/0.059042/0.059320/635/47,
+10/0.052791/0.052978/563/36,
+11/0.047739/0.047870/505/28,
+12/0.043571/0.043667/459/22,
+13/0.040073/0.040145/420/18,
+14/0.037096/0.037151/387/15,
+15/0.034530/0.034574/359/13,
+16/0.032297/0.032332/335/11,
+17/0.030336/0.030364/314/10,
+18/0.028599/0.028623/296/9,
+19/0.027050/0.027070/279/8,
+20/0.025661/0.025678/265/7
+}{
+ \pgfmathsetmacro{\X}{.25+(\d-3)*.55}
+ \pgfmathsetmacro{\T}{1/(2*\d)}
+ \begin{scope}[shift={(1.1,0)}]
+ \draw[ink,line width=1.0pt] (\X,26*\lo)--(\X,26*\hi);
+ \foreach \v in {\lo,\hi}{\draw[ink,line width=1.0pt] (\X-.074,26*\v)--(\X+.074,26*\v);}
+ \fill[rust] (\X,26*\T) ++(-.055,-.055) rectangle ++(.11,.11);
+ \fill[sea] (\X,{26*(\T+\T*\T+7*\T*\T*\T/3)}) circle (1.85pt);
+ \end{scope}
+ \begin{scope}[shift={(13.2,0)}]
+ \fill[rust] (\X,{2.12*log10(\ea/5)}) ++(-.062,-.062) rectangle ++(.124,.124);
+ \fill[sea] (\X,{2.12*log10(\eb/5)}) circle (2.1pt);
+ \end{scope}
+}
+\node[anchor=west,font=\small] at (0,-1.52) {The bars enclose \(K_d\). For larger \(d\) they are narrower than the symbols. Both approximations lie below \(K_d\).};
+\end{tikzpicture}\par
+\vspace{1.5mm}
+{\small\color{ink!87}Each error bound uses the upper endpoint \(H_d\) from Section 7. For either approximation \(S_d\) we round \(100(1-S_d/H_d)\) upwards to the next hundredth of a percent. The points give rigorous upper bounds on the errors. The intervals use common bounds across dimensions. Tighter results exist for \(d=3\).\par}
+\end{document}
